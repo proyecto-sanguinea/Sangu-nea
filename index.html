@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANGUÍNEA | Aprende tu sangre</title>
+<style>
+:root{--red:#df3855;--rose:#ff7891;--pink:#ffe8ee;--plum:#8069c9;--lav:#f0ecff;--mint:#e5f7f0;--teal:#268b78;--ink:#24243a;--muted:#73788d;--line:#eee5eb;--bg:#fff8fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 5%,#f0eaff 0,transparent 28%),radial-gradient(circle at 5% 35%,#fff0f3 0,transparent 24%),linear-gradient(135deg,#fff9fb,#f8f6ff 55%,#f1fbf7);font-family:Inter,system-ui,Segoe UI,sans-serif;color:var(--ink);line-height:1.45}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-right:1px solid #eee6ef;padding:22px 15px;position:sticky;top:0;height:100vh;box-shadow:8px 0 30px #4b315008}.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 24px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#ff8da2,#d92e4c);color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 7px 18px #df385533}.brand b{font-size:18px;letter-spacing:1.4px}.brand small{display:block;font-size:9px;color:#9294a5;letter-spacing:1.4px}.navtitle{font-size:10px;font-weight:800;color:#aaa4b1;letter-spacing:1.5px;padding:10px}.nav button{display:flex;gap:11px;align-items:center;width:100%;border:0;background:transparent;padding:12px;border-radius:12px;text-align:left;font-weight:700;color:#64687c;cursor:pointer;margin:3px 0}.nav button.active{background:linear-gradient(105deg,#ffe5eb,#f0eaff);color:#c62e4b;box-shadow:inset 3px 0 #df3855}.nav button:hover{background:#fff0f3}.sidebox{position:absolute;bottom:18px;left:15px;right:15px;background:#fff1f4;border-radius:15px;padding:13px;font-size:11px;line-height:1.5;color:#80505d}
+main{width:min(1320px,100%);padding:30px clamp(16px,3.6vw,52px) 58px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;color:#88899a;font-size:11px;letter-spacing:.35px}.tag{background:#e5f7f0;color:#247e6d;padding:8px 12px;border-radius:30px;font-weight:800}
+h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1px;margin:0 0 8px}h2{font-size:20px;margin:0 0 7px}h3{font-size:15px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.6;max-width:760px;margin:0 0 22px}
+.hero{background:linear-gradient(110deg,#ffe4eb,#f0eaff 55%,#e4f7f0);border-radius:22px;padding:23px 26px;display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.hero p{font-size:12px;color:#666b80;max-width:600px;line-height:1.55;margin:0}.heroicon{font-size:49px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:rgba(255,255,255,.94);border:1px solid #eee6ef;border-radius:19px;padding:20px;box-shadow:0 12px 30px #47314b0a;transition:box-shadow .2s,border-color .2s}.card:hover{border-color:#ead8e8;box-shadow:0 15px 34px #47314b10}.muted{font-size:12px;color:var(--muted);line-height:1.55}
+.page{display:none}.page.active{display:block}.btn{border:0;background:linear-gradient(110deg,#df3855,#ed6b83);color:white;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;margin:12px 8px 0 0;box-shadow:0 6px 14px #df385526;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 9px 18px #df38552e}.btn.alt{background:var(--lav);color:#6654b2}.btn:hover{filter:brightness(.97)}
+label{display:block;font-size:11px;font-weight:800;color:#62677b;margin:13px 0 6px}select{width:100%;padding:12px 13px;border:1px solid #e7dfe9;border-radius:12px;background:#fffafd;color:var(--ink);font:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}select:focus{border-color:#b59be4;box-shadow:0 0 0 3px #eee8fb}.parents{display:grid;grid-template-columns:1fr 1fr;gap:12px}.parent{padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(140deg,#fff,#fff7fa)}.parent b{font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.stat{background:#fff3f6;border-radius:11px;padding:11px;text-align:center}.stat strong{display:block;font-size:19px;color:#d94360}.stat span{font-size:10px;color:#73788d}.bar{height:9px;background:#f0edf3;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#ee7189,#9682df);border-radius:20px}.barline{display:grid;grid-template-columns:42px 1fr 42px;gap:8px;align-items:center;margin:9px 0;font-size:11px}
+.chartrow{display:grid;grid-template-columns:150px 1fr;gap:17px;align-items:center;margin-top:13px}.donut{width:145px;height:145px;border-radius:50%;position:relative;background:conic-gradient(#df3855 0 50%,#4f8bd9 50% 100%)}.donut:after{content:"";position:absolute;inset:29px;background:#fff;border-radius:50%}.donut .center{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;font-size:11px;font-weight:800}.legend{font-size:11px;line-height:2;color:#656a7d}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.compat-card{background:linear-gradient(140deg,#fff,#fff0f5 55%,#f2edff);border:1px solid #f4d8e2}.tablewrap{overflow-x:auto;margin-top:14px}table{border-collapse:separate;border-spacing:0;width:100%;min-width:600px;font-size:11px;overflow:hidden;border:1px solid #f0cbd6;border-radius:12px}th{background:#df3855;color:#fff;padding:11px 8px;text-align:center}td{padding:10px 8px;text-align:center;border-bottom:1px solid #f3dce3;background:#fff}tr:nth-child(even) td{background:#fff5f7}td:first-child{font-weight:900;color:#c72d4b}.yes{color:#16836d;font-weight:900}.no{color:#c7aab2}
+.visual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.visualbox{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:center;box-shadow:0 7px 18px #47314b08}.visualbox svg{width:100%;max-width:260px;height:145px}.visualbox b{display:block;font-size:12px;margin-top:4px}.visualbox small{font-size:10px;color:var(--muted)}
+.warning{background:linear-gradient(110deg,#fff0d9,#ffe6eb);border:1px solid #ffd6bd;border-radius:15px;padding:15px;margin-top:15px;font-size:12px;line-height:1.55;color:#754a42}.warning strong{color:#b83d43}
+.rhcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rhcard{border-radius:15px;padding:15px;text-align:center}.rhcard.pos{background:#e9f5ff}.rhcard.neg{background:#fff0f3}.rhcard strong{font-size:27px}.rhcard p{font-size:11px;color:#656b7d;margin:5px 0 0}.learn{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;cursor:pointer}.lesson h3{margin-bottom:6px}.lesson p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.why{display:none;border-top:1px solid var(--line);margin-top:11px;padding-top:10px;font-size:11px;line-height:1.6;color:#4e5368}.lesson.open .why{display:block}.foot{font-size:10px;color:#858092;line-height:1.6;margin-top:25px;padding:15px 17px;border:1px solid #eee7ef;border-radius:14px;background:#ffffffa8}
+.learn-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch;margin:15px 0}
+.learn-photo{min-height:190px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(135deg,#f7dce5,#e9e3fb);box-shadow:0 12px 28px #4c315015}
+.learn-photo img{width:100%;height:100%;min-height:190px;object-fit:cover;display:block;background:#f3eaf0}
+.learn-photo .photo-label{position:absolute;bottom:0;left:0;right:0;padding:18px;color:#fff;font-size:12px;font-weight:800;background:linear-gradient(transparent,#24152ccc)}
+.concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.concept{border:1px solid var(--line);border-radius:17px;padding:15px;background:#fff;min-height:155px;cursor:pointer;transition:.2s}
+.concept:hover{transform:translateY(-3px);box-shadow:0 12px 25px #48304b12;border-color:#dfcce8}.concept:focus-within{outline:2px solid #b69adf}
+.concept .emoji{font-size:27px;display:block;margin-bottom:8px}
+.concept p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0}
+.concept .detail{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:9px;font-size:11px;line-height:1.6;color:#50566b}
+.concept.open .detail{display:block}
+.activity{background:linear-gradient(125deg,#f0eaff,#ffeaf0,#e7f8f1);border:1px solid #eee2f2;border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 12px 28px #4c31500a}
+.activity button.choice{border:1px solid #e7ddec;background:#fff;border-radius:12px;padding:10px 13px;margin:5px 5px 0 0;color:#4d4c66;font-weight:700;cursor:pointer}
+.activity button.choice:hover{border-color:#d85a75;background:#fff5f7}
+.feedback{font-size:12px;font-weight:700;margin-top:12px;min-height:20px}
+.flashcard{background:#fff;border:1px solid #e8dfee;border-radius:16px;padding:17px;margin-top:12px;min-height:85px}
+.photo-credit{font-size:9px;color:#898497;margin-top:7px}
+@media(max-width:780px){.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learn-hero{grid-template-columns:1fr}}
+@media(max-width:440px){.concept-grid{grid-template-columns:1fr}}
+@media(max-width:780px){.layout{display:block}.side{position:relative;height:auto;padding:10px;border:0;border-bottom:1px solid var(--line)}.brand{padding:2px 8px 10px}.sidebox{display:none}.nav{display:flex;overflow:auto;gap:4px}.navtitle{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:11px}.nav button span{display:none}main{padding:19px 13px 35px}.grid,.learn{grid-template-columns:1fr}.chartrow{grid-template-columns:120px 1fr}.donut{width:115px;height:115px}.donut:after{inset:24px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.parents,.visual,.rhcards{grid-template-columns:1fr}.heroicon{display:none}}
+
+.punnett{min-width:0;width:auto;margin:12px auto;border-collapse:separate;border-spacing:4px;border:0}
+.punnett th{background:#8069c9;border-radius:8px;padding:10px 12px;white-space:nowrap}
+.punnett td{background:#fff0f4;border:1px solid #f3cbd5;border-radius:8px;padding:10px 12px;font-weight:850;color:#bd3150;white-space:nowrap}
+.punnett th.corner{background:#df3855}
+#compatPick{font-size:14px;padding:13px;background:#fff;border:1px solid #efcbd6}
+.compat-card .stats .stat{background:linear-gradient(145deg,#fff0f4,#f1edff)}
+button:focus-visible,.concept:focus-visible{outline:3px solid #9a82d6;outline-offset:3px}
+button,select{font-family:inherit}
+::selection{background:#f7cbd7;color:#572c3b}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="layout"><aside class="side"><div class="brand"><div class="logo">✚</div><div><b>SANGUÍNEA</b><small>GENÉTICA EN CLARO</small></div></div><div class="navtitle">MENÚ PRINCIPAL</div><nav class="nav">
+<button class="active" data-page="home"><span>⌂</span>Inicio</button><button data-page="calc"><span>🧬</span>Calculadora genética</button><button data-page="compat"><span>🩸</span>Compatibilidad</button><button data-page="learn"><span>✦</span>Aprender</button></nav><div class="sidebox"><b>¿Primera vez aquí?</b><br>Entra en «Aprender» para descubrir qué significan las letras y los signos + y −.</div></aside>
+<main><div class="top"><span>SANGUÍNEA / <b id="crumb">INICIO</b></span><span class="tag">● Aprende a tu ritmo</span></div>
+<section class="page active" id="home"><h1>La genética de tu sangre,<br><span style="color:#d83c59">explicada sin enredos.</span></h1><p class="sub">Descubre cómo se heredan los grupos sanguíneos, qué significa el factor Rh y por qué la compatibilidad es tan importante.</p><div class="hero"><div><h2>Conoce tu sangre. Entiende su ciencia.</h2><p>Una experiencia para aprender con ejemplos, gráficos y explicaciones sencillas. Elige una sección del menú para comenzar.</p></div><div class="heroicon">🧬🩸</div></div><div class="grid"><div class="card"><h3>🧬 Calculadora genética</h3><p class="muted">Combina los genotipos de dos progenitores y observa las probabilidades.</p><button class="btn" onclick="go('calc')">Calcular herencia →</button></div><div class="card"><h3>🩸 Compatibilidad</h3><p class="muted">Consulta la tabla completa de donación y recepción de glóbulos rojos.</p><button class="btn" onclick="go('compat')">Ver tabla →</button></div><div class="card"><h3>💧 Factor Rh</h3><p class="muted">Comprende la diferencia entre Rh positivo y Rh negativo con un gráfico.</p><button class="btn alt" onclick="go('calc')">Ver gráfico Rh →</button></div><div class="card"><h3>💡 Aprende el porqué</h3><p class="muted">Abre pequeñas lecciones sobre alelos, dominancia, probabilidades y compatibilidad.</p><button class="btn alt" onclick="go('learn')">Aprender →</button></div></div></section>
+<section class="page" id="calc"><h1>Calculadora genética</h1><p class="sub">Elige el genotipo ABO y el genotipo Rh de cada progenitor. El modelo combina un alelo de cada uno.</p><div class="card"><b>Una pista:</b><p class="muted">ABO describe el sistema A, B y O. Rh describe el factor positivo (+) o negativo (−). Son dos características distintas que se heredan.</p></div><div class="parents" style="margin-top:13px"><div class="parent"><b>🔴 Progenitor 1</b><label>Genotipo ABO</label><select id="abo1"><option>AA</option><option>AO</option><option>BB</option><option>BO</option><option>AB</option><option>OO</option></select><label>Factor Rh</label><select id="rh1"><option value="DD">DD — Positivo (+)</option><option value="Dd">Dd — Positivo (+)</option><option value="dd">dd — Negativo (−)</option></select></div><div class="parent"><b>🟣 Progenitor 2</b><label>Genotipo ABO</label><select id="abo2"><option>AA</option><option>AO</option><option>BB</option><option>BO</option><option>AB</option><option selected>OO</option></select><label>Factor Rh</label><select id="rh2"><option value="DD">DD — Positivo (+)</option><option value="Dd">Dd — Positivo (+)</option><option selected value="dd">dd — Negativo (−)</option></select></div></div><button class="btn" onclick="calc()">Calcular resultados</button><button class="btn alt" onclick="sample()">Ejemplo AB+ × O−</button><div class="card" id="out" style="display:none;margin-top:15px"><h3>Cuadro de Punnett</h3><p class="muted">Cada casilla combina un gameto (una letra ABO y una letra Rh) de cada progenitor. Así vemos las combinaciones posibles.</p><div class="tablewrap" id="punnettWrap"></div><h3 style="margin-top:20px">Posibles grupos sanguíneos</h3><p class="muted" id="summary"></p><div class="stats" id="stats"></div><div id="bars"></div><h3 style="margin-top:20px">Gráfico del factor Rh</h3><p class="muted">Muestra qué proporción de las combinaciones posibles resulta Rh positiva o negativa.</p><div class="chartrow"><div class="donut" id="rhDonut"><div class="center" id="rhCenter">Rh<br>—</div></div><div class="legend" id="rhLegend"></div></div><div class="warning"><strong>¿Por qué?</strong> El alelo D es dominante en este modelo: DD y Dd dan Rh positivo; dd da Rh negativo. Por eso las combinaciones con al menos una D se cuentan como positivas.</div></div></section>
+<section class="page" id="compat"><h1>Compatibilidad sanguínea</h1><p class="sub">Una pestaña más visual para explorar quién puede donar y recibir glóbulos rojos de cada grupo.</p><div class="card compat-card">
+<h2>Elige un grupo sanguíneo</h2>
+<p class="muted">Selecciona un tipo para ver inmediatamente a quién puede donar y de quién puede recibir glóbulos rojos.</p>
+<label>Quiero saber sobre</label>
+<select id="compatPick" onchange="updateCompatPanel()">
+<option>O−</option><option>O+</option><option>A−</option><option>A+</option>
+<option>B−</option><option>B+</option><option>AB−</option><option>AB+</option>
+</select>
+<div class="stats" id="compatStats"></div>
+<div class="grid" style="margin-top:12px">
+ <div class="card"><h3>Puede donar a</h3><p class="muted" id="canDonate"></p></div>
+ <div class="card"><h3>Puede recibir de</h3><p class="muted" id="canReceive"></p></div>
+</div>
+</div>
+<div class="card compat-card" style="margin-top:15px"><h2>🩸 Tabla completa de compatibilidades</h2><p class="muted">Compatibilidad de glóbulos rojos según los sistemas ABO y Rh.</p><div class="tablewrap"><table><thead><tr><th>Tipo de sangre</th><th>Puede donar a</th><th>Puede recibir de</th></tr></thead><tbody id="matrix"></tbody></table></div><div class="visual"><div class="visualbox"><svg viewBox="0 0 260 145" role="img" aria-label="Glóbulos rojos separados y circulando"><defs><radialGradient id="cell"><stop stop-color="#ffb0b9"/><stop offset=".65" stop-color="#e83d56"/><stop offset="1" stop-color="#a80e2c"/></radialGradient></defs><g fill="url(#cell)" stroke="#a91c37" stroke-width="1.5"><ellipse cx="48" cy="55" rx="30" ry="18"/><ellipse cx="113" cy="36" rx="30" ry="18"/><ellipse cx="93" cy="105" rx="30" ry="18"/><ellipse cx="185" cy="70" rx="30" ry="18"/></g><g fill="#ffbdc5" opacity=".7"><ellipse cx="48" cy="55" rx="12" ry="6"/><ellipse cx="113" cy="36" rx="12" ry="6"/><ellipse cx="93" cy="105" rx="12" ry="6"/><ellipse cx="185" cy="70" rx="12" ry="6"/></g></svg><b>Glóbulos rojos</b><small>Células que transportan oxígeno.</small></div><div class="visualbox"><svg viewBox="0 0 260 145" role="img" aria-label="Ilustración de aglutinación de glóbulos rojos"><defs><radialGradient id="clump"><stop stop-color="#ffb2bd"/><stop offset=".7" stop-color="#dc2949"/><stop offset="1" stop-color="#99122d"/></radialGradient></defs><g fill="url(#clump)" stroke="#97132d" stroke-width="1.3"><ellipse cx="85" cy="48" rx="27" ry="17"/><ellipse cx="125" cy="40" rx="27" ry="17"/><ellipse cx="105" cy="78" rx="27" ry="17"/><ellipse cx="146" cy="78" rx="27" ry="17"/><ellipse cx="75" cy="91" rx="25" ry="16"/><ellipse cx="163" cy="48" rx="25" ry="16"/></g><g fill="#ffb7c0"><ellipse cx="85" cy="48" rx="10" ry="6"/><ellipse cx="125" cy="40" rx="10" ry="6"/><ellipse cx="105" cy="78" rx="10" ry="6"/><ellipse cx="146" cy="78" rx="10" ry="6"/></g></svg><b>Aglutinación</b><small>Ilustración educativa de células agrupadas.</small></div></div><div class="warning"><strong>¿Qué puede pasar si se mezclan sangres incompatibles?</strong><br>El sistema inmunitario puede reconocer antígenos ajenos y producir una reacción en la que los glóbulos rojos se aglutinan (se agrupan) y pueden destruirse. Esto puede ser grave. La ilustración es esquemática, no una fotografía clínica.</div></div></section>
+<section class="page" id="learn">
+<h1>Aprender desde cero</h1>
+<p class="sub">¡No necesitas saber nada de genética para empezar! Vamos paso a paso, con ejemplos cotidianos, imágenes y pequeñas actividades.</p>
+<div class="learn-hero">
+ <div class="hero" style="margin:0;display:block">
+  <div style="font-size:10px;font-weight:900;color:#9871bf;letter-spacing:1.5px;margin-bottom:9px">TU RUTA DE APRENDIZAJE</div>
+  <h2>Primero entiende la sangre. Después descubre su genética.</h2>
+  <p>La sangre no es solo un líquido rojo: tiene células que cumplen trabajos diferentes. Algunas transportan oxígeno y otras ayudan a defender el cuerpo.</p>
+  <button class="btn" onclick="document.getElementById('basics').scrollIntoView({behavior:'smooth'})">Comenzar a explorar ↓</button>
+ </div>
+ <div class="learn-photo">
+  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SEM_blood_cells.jpg/500px-SEM_blood_cells.jpg" alt="Fotografía de sangre observada al microscopio" loading="lazy">
+  <div class="photo-label">La sangre vista bajo el microscopio</div>
+ </div>
+</div>
+<div class="photo-credit">Fotografía: CerroJuncal / Wikimedia Commons · Licencia CC BY 4.0.</div>
+<h2 id="basics" style="margin-top:25px">01 · Lo más básico</h2>
+<p class="muted">Toca cada tarjeta para descubrir la explicación y el porqué.</p>
+<div class="concept-grid">
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">🩸</span><h3>¿Qué es la sangre?</h3><p>Un tejido líquido que recorre el cuerpo.</p><div class="detail">La sangre lleva oxígeno y nutrientes a las células y recoge sustancias de desecho. Viaja por vasos sanguíneos impulsada por el corazón.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">🔴</span><h3>Glóbulos rojos</h3><p>Los transportadores de oxígeno.</p><div class="detail">Contienen hemoglobina, una proteína que se une al oxígeno. Su forma ayuda a que puedan circular por vasos muy pequeños.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">⚪</span><h3>Glóbulos blancos</h3><p>Parte de las defensas.</p><div class="detail">Ayudan al sistema inmunitario a reconocer y combatir microorganismos y otras amenazas para el organismo.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">🟡</span><h3>Plaquetas</h3><p>Ayudan a detener sangrados.</p><div class="detail">Cuando un vaso sanguíneo se lesiona, las plaquetas participan en la formación de un tapón que ayuda a controlar la pérdida de sangre.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">💧</span><h3>Plasma</h3><p>La parte líquida de la sangre.</p><div class="detail">Es principalmente agua y transporta nutrientes, hormonas, proteínas y otras sustancias por el cuerpo.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">🧫</span><h3>¿Qué es un antígeno?</h3><p>Una señal que puede estar en la superficie celular.</p><div class="detail">En el sistema ABO, los glóbulos rojos pueden tener antígeno A, antígeno B, ambos o ninguno. Esas señales ayudan a definir el grupo sanguíneo.</div></article>
+</div>
+<div class="card" style="margin-top:15px">
+ <h2>02 · ¿Qué significa mi grupo sanguíneo?</h2>
+ <div class="visual" style="align-items:center">
+  <div><p class="muted">El grupo sanguíneo se describe usando dos sistemas principales:</p><p><b>ABO</b> indica si los glóbulos rojos tienen antígeno A, B, ambos o ninguno.</p><p><b>Rh</b> indica, en el modelo básico, si está presente el antígeno D (+) o no (−).</p></div>
+  <div class="learn-photo" style="min-height:160px"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Red_Blood_Cells.jpg/500px-Red_Blood_Cells.jpg" alt="Glóbulos rojos observados con microscopio" loading="lazy"></div>
+ </div>
+ <div class="photo-credit">Fotografía microscópica de glóbulos rojos: Vijayanrajapuram / Wikimedia Commons · CC BY-SA 4.0.</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+ <h2>02B · Antígenos y anticuerpos: ¿cuál es la diferencia?</h2>
+ <p class="muted">Sus nombres se parecen, pero hacen trabajos distintos. ¡Esta es una de las ideas más importantes para entender los grupos sanguíneos!</p>
+ <div class="visual" style="align-items:stretch">
+  <div class="visualbox" style="background:#fff0f4">
+   <div style="font-size:34px">🏷️</div>
+   <b>ANTÍGENOS = señales</b>
+   <small>Están en la superficie de los glóbulos rojos. Funcionan como pequeñas etiquetas que identifican la célula.</small>
+  </div>
+  <div class="visualbox" style="background:#f0ecff">
+   <div style="font-size:34px">🛡️</div>
+   <b>ANTICUERPOS = defensas</b>
+   <small>Son proteínas que circulan en el plasma. Pueden reconocer y unirse a antígenos que el sistema inmunitario identifica como ajenos.</small>
+  </div>
+ </div>
+ <h3 style="margin-top:18px">¿Qué diferencia hay entre el antígeno A y el B?</h3>
+ <p class="muted">Son dos tipos diferentes de marcadores que pueden encontrarse en la superficie de los glóbulos rojos. No significan que una sangre sea mejor que otra: simplemente identifican el grupo.</p>
+ <div class="tablewrap"><table style="min-width:440px">
+  <thead><tr><th>Grupo</th><th>Antígenos en glóbulos rojos</th><th>Anticuerpos habituales en plasma</th></tr></thead>
+  <tbody>
+   <tr><td>A</td><td>Antígeno A</td><td>Anti-B</td></tr>
+   <tr><td>B</td><td>Antígeno B</td><td>Anti-A</td></tr>
+   <tr><td>AB</td><td>Antígenos A y B</td><td>Ninguno anti-A ni anti-B</td></tr>
+   <tr><td>O</td><td>No tiene A ni B</td><td>Anti-A y anti-B</td></tr>
+  </tbody>
+ </table></div>
+ <div class="warning"><strong>¿Por qué importa?</strong><br>Si una persona recibe glóbulos rojos con un antígeno que sus anticuerpos reconocen como extraño, puede producirse una reacción transfusional. Por eso se comprueba la compatibilidad antes de una transfusión.</div>
+ <p class="muted" style="margin-top:12px"><b>Truco para recordarlo:</b> antígeno = etiqueta que está en la célula; anticuerpo = proteína defensiva que está en el plasma.</p>
+</div>
+
+<h2 style="margin-top:24px">03 · Ahora sí: genética sin complicaciones</h2>
+<div class="concept-grid">
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">🧬</span><h3>ADN y genes</h3><p>Las instrucciones de nuestro cuerpo.</p><div class="detail">El ADN guarda información hereditaria. Los genes son segmentos de ADN que contienen instrucciones. Algunas características dependen de variantes heredadas de nuestros progenitores.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">🔤</span><h3>Alelo</h3><p>Una versión de un gen.</p><div class="detail">Para el modelo ABO escolar usamos A, B y O. Recibimos una versión de cada progenitor, por eso escribimos pares como AO, AB u OO.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">🧩</span><h3>Genotipo</h3><p>Las letras que heredamos.</p><div class="detail">Es la combinación de alelos. Por ejemplo, AA y AO son genotipos distintos, aunque ambos suelen producir el grupo sanguíneo A.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">👀</span><h3>Fenotipo</h3><p>La característica que observamos.</p><div class="detail">Es el resultado observable. En este caso, el grupo sanguíneo: A, B, AB u O, junto con Rh positivo o negativo.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">👑</span><h3>Dominante y recesivo</h3><p>Cómo se expresan algunos alelos.</p><div class="detail">A y B son codominantes entre sí y ambos dominan sobre O. Por eso AB expresa A y B; AO expresa A; BO expresa B; y OO expresa O.</div></article>
+ <article class="concept" tabindex="0" role="button" onclick="this.classList.toggle('open')"><span class="emoji">➕</span><h3>Factor Rh</h3><p>Otro rasgo que se hereda.</p><div class="detail">En el modelo escolar, D representa Rh positivo y es dominante sobre d. DD y Dd son positivos; dd es negativo. La genética real del sistema Rh es más compleja.</div></article>
+</div>
+<div class="activity">
+ <div style="font-size:10px;font-weight:900;letter-spacing:1.5px;color:#8069c9">04 · MINI JUEGO</div>
+ <h2>¡Comprueba lo que aprendiste!</h2>
+ <p class="muted" id="quizQuestion">Si una persona tiene genotipo AO, ¿qué grupo ABO presenta?</p>
+ <div id="quizChoices">
+  <button class="choice" onclick="answerQuiz(this,false)">Grupo O</button>
+  <button class="choice" onclick="answerQuiz(this,true)">Grupo A</button>
+  <button class="choice" onclick="answerQuiz(this,false)">Grupo AB</button>
+ </div>
+ <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+ <button class="btn alt" onclick="nextQuiz()">Otra pregunta ↻</button>
+</div>
+<div class="card" style="margin-top:15px">
+ <h2>05 · Tarjetas para memorizar</h2>
+ <p class="muted">Pulsa el botón para voltear la tarjeta y descubrir su significado.</p>
+ <div class="flashcard"><div id="flashText" style="font-size:17px;font-weight:850;color:#7a62bd">¿Qué significa codominancia?</div><p id="flashAnswer" class="muted" style="display:none">Dos alelos se expresan al mismo tiempo. En el grupo AB se expresan tanto A como B.</p></div>
+ <button class="btn alt" onclick="flipCard()">Voltear tarjeta</button>
+ <button class="btn" onclick="nextCard()">Siguiente tarjeta →</button>
+</div>
+<div class="card" style="margin-top:15px">
+ <h2>06 · ¿Por qué importa la compatibilidad?</h2>
+ <p class="muted">En una transfusión de glóbulos rojos, las defensas del receptor pueden reconocer como extraños ciertos antígenos de los glóbulos rojos donados. Esto puede provocar una reacción transfusional, por eso los hospitales realizan pruebas de compatibilidad antes de transfundir.</p>
+</div>
+</section>
+<div class="foot"><b style="color:#c43a57;letter-spacing:1px">SANGUÍNEA · CIENCIA PARA ENTENDER</b><br><br>SANGUÍNEA es una herramienta educativa. Los modelos ABO y Rh aquí presentados están simplificados. La tabla se refiere a transfusiones de glóbulos rojos; nunca debe utilizarse para decidir una transfusión real, que requiere pruebas y personal sanitario.</div>
+</main></div>
+<script>
+const pages={home:'INICIO',calc:'CALCULADORA GENÉTICA',compat:'COMPATIBILIDAD',learn:'APRENDER'};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=pages[id];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+const comp={
+'O−':[['O−','O+','A−','A+','B−','B+','AB−','AB+'],['O−']],
+'O+':[['O+','A+','B+','AB+'],['O−','O+']],
+'A−':[['A−','A+','AB−','AB+'],['O−','A−']],
+'A+':[['A+','AB+'],['O−','O+','A−','A+']],
+'B−':[['B−','B+','AB−','AB+'],['O−','B−']],
+'B+':[['B+','AB+'],['O−','O+','B−','B+']],
+'AB−':[['AB−','AB+'],['O−','A−','B−','AB−']],
+'AB+':[['AB+'],['O−','O+','A−','A+','B−','B+','AB−','AB+']]
+};
+function updateCompatPanel(){
+ const b=document.getElementById('compatPick').value, v=comp[b];
+ document.getElementById('compatStats').innerHTML=
+ `<div class="stat"><strong>${b}</strong><span>Grupo elegido</span></div>
+ <div class="stat"><strong>${v[0].length}</strong><span>Tipos a los que puede donar</span></div>
+ <div class="stat"><strong>${v[1].length}</strong><span>Tipos de los que puede recibir</span></div>
+ <div class="stat"><strong>Rh ${b.endsWith('+')?'+':'−'}</strong><span>Factor Rh</span></div>`;
+ document.getElementById('canDonate').textContent=v[0].join(' · ');
+ document.getElementById('canReceive').textContent=v[1].join(' · ');
+}
+updateCompatPanel();
+document.getElementById('matrix').innerHTML=Object.entries(comp).map(([k,v])=>`<tr><td>${k}</td><td>${v[0].join(', ')}</td><td>${v[1].join(', ')}</td></tr>`).join('');
+function uniqueGametes(abo, rh) {
+ const out=[];
+ [...new Set(abo.split(''))].forEach(a=>[...new Set(rh.split(''))].forEach(r=>out.push(a+r)));
+ return out;
+}
+function calc(){
+ let abo1=document.getElementById('abo1').value, abo2=document.getElementById('abo2').value;
+ let rh1=document.getElementById('rh1').value, rh2=document.getElementById('rh2').value;
+ let g1=uniqueGametes(abo1,rh1), g2=uniqueGametes(abo2,rh2), counts={},pos=0,neg=0,n=0;
+ let table='<table class="punnett"><thead><tr><th class="corner">×</th>'+g2.map(g=>`<th>${g}</th>`).join('')+'</tr></thead><tbody>';
+ g1.forEach(x=>{
+   table+=`<tr><th>${x}</th>`;
+   g2.forEach(y=>{
+     let abo=x[0]+y[0], rh=x[1]+y[1];
+     let group=abo.includes('A')&&abo.includes('B')?'AB':abo.includes('A')?'A':abo.includes('B')?'B':'O';
+     let positive=rh.includes('D'), type=group+(positive?'+':'−');
+     counts[type]=(counts[type]||0)+1; if(positive)pos++;else neg++;n++;
+     table+=`<td>${type}<small style="display:block;font-size:9px;color:#777">${abo} · ${rh}</small></td>`;
+   });
+   table+='</tr>';
+ });
+ table+='</tbody></table>';
+ document.getElementById('punnettWrap').innerHTML=table;
+ let order=['O−','O+','A−','A+','B−','B+','AB−','AB+'];
+ document.getElementById('stats').innerHTML=order.filter(k=>counts[k]).map(k=>`<div class="stat"><strong>${(counts[k]/n*100).toFixed(1)}%</strong><span>Grupo ${k}</span></div>`).join('');
+ document.getElementById('bars').innerHTML=order.map(k=>{let v=(counts[k]||0)/n*100;return `<div class="barline"><b>${k}</b><div class="bar"><i style="width:${v}%"></i></div><span>${v.toFixed(1)}%</span></div>`}).join('');
+ let pp=pos/n*100,nn=neg/n*100;
+ document.getElementById('rhDonut').style.background=`conic-gradient(#df3855 0 ${pp}%,#4f8bd9 ${pp}% 100%)`;
+ document.getElementById('rhCenter').innerHTML=`${pp.toFixed(0)}%<br>Rh +`;
+ document.getElementById('rhLegend').innerHTML=`<span class="swatch" style="background:#df3855"></span>Rh positivo: <b>${pp.toFixed(1)}%</b><br><span class="swatch" style="background:#4f8bd9"></span>Rh negativo: <b>${nn.toFixed(1)}%</b>`;
+ document.getElementById('summary').textContent=`El cuadro contiene ${n} combinaciones posibles. Cada casilla cuenta una vez en este modelo; los porcentajes se obtienen dividiendo las casillas de cada grupo entre el total.`;
+ document.getElementById('out').style.display='block';
+}
+function sample(){document.getElementById('abo1').value='AB';document.getElementById('rh1').value='Dd';document.getElementById('abo2').value='OO';document.getElementById('rh2').value='dd';calc()}
+
+const quizBank=[
+ {q:"Si una persona tiene genotipo AO, ¿qué grupo ABO presenta?",a:["Grupo O","Grupo A","Grupo AB"],c:1,why:"A se expresa porque domina sobre O. Por eso AO corresponde al grupo A."},
+ {q:"¿Qué significa que dos alelos sean codominantes?",a:["Uno siempre desaparece","Los dos se expresan","Los dos se convierten en O"],c:1,why:"A y B son codominantes: juntos se expresan ambos y forman el grupo AB."},
+ {q:"En el modelo Rh básico, ¿qué genotipo es Rh negativo?",a:["DD","Dd","dd"],c:2,why:"Para ser Rh negativo en este modelo se necesitan dos alelos recesivos d."},
+ {q:"¿Qué es el fenotipo?",a:["Las letras heredadas","La característica observable","Una célula de la sangre"],c:1,why:"El fenotipo es lo que observamos, como el grupo A, B, AB u O."},
+ {q:"¿Qué hacen principalmente los glóbulos rojos?",a:["Transportan oxígeno","Producen hormonas","Digieren alimentos"],c:0,why:"La hemoglobina de los glóbulos rojos se une al oxígeno y lo transporta."}
+];
+let quizIndex=0, cardIndex=0, cardBack=false;
+function answerQuiz(btn,correct){
+ const f=document.getElementById('quizFeedback');
+ if(correct){f.textContent="¡Correcto! "+quizBank[quizIndex].why;f.style.color="#16836d";}
+ else{f.textContent="¡Buen intento! "+quizBank[quizIndex].why;f.style.color="#c34c65";}
+}
+function nextQuiz(){quizIndex=(quizIndex+1)%quizBank.length;const q=quizBank[quizIndex];document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizChoices').innerHTML=q.a.map((a,i)=>`<button class="choice" onclick="answerQuiz(this,${i===q.c})">${a}</button>`).join('');document.getElementById('quizFeedback').textContent='';}
+const flashcards=[
+ ["¿Qué significa codominancia?","Dos alelos se expresan al mismo tiempo. En el grupo AB se expresan tanto A como B."],
+ ["¿Qué es un alelo?","Una versión de un gen. En el sistema ABO escolar usamos A, B y O."],
+ ["¿Qué es un genotipo?","La combinación de alelos que tiene una persona, por ejemplo AO."],
+ ["¿Qué significa Rh positivo?","En el modelo básico, significa que está presente al menos un alelo D: DD o Dd."]
+];
+function flipCard(){cardBack=!cardBack;document.getElementById('flashText').textContent=cardBack?"Respuesta":"¿Qué significa codominancia?";document.getElementById('flashAnswer').style.display=cardBack?'block':'none';}
+function nextCard(){cardIndex=(cardIndex+1)%flashcards.length;cardBack=false;document.getElementById('flashText').textContent=flashcards[cardIndex][0];document.getElementById('flashAnswer').textContent=flashcards[cardIndex][1];document.getElementById('flashAnswer').style.display='none';}
+
+</script></body></html>
